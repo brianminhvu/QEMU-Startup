@@ -1,0 +1,104 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000400000 xr
+RAM              0x0000000020000000 0x0000000000400000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /tmp/cc66mFBa.o
+LOAD /tmp/ccHBX4J1.o
+                0x0000000020400000                _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x0000000000000000        0x8
+ *(.isr_vector)
+ .isr_vector    0x0000000000000000        0x8 /tmp/ccHBX4J1.o
+                0x0000000000000000                vector_table
+
+.text           0x0000000000000008       0x54
+ *(.text*)
+ .text          0x0000000000000008       0x2c /tmp/cc66mFBa.o
+                0x0000000000000008                semihosting_write
+                0x0000000000000020                main
+ .text          0x0000000000000034        0xc /tmp/ccHBX4J1.o
+                0x0000000000000034                Reset_Handler
+ *(.rodata*)
+ .rodata        0x0000000000000040       0x1b /tmp/cc66mFBa.o
+                0x000000000000005c                . = ALIGN (0x4)
+ *fill*         0x000000000000005b        0x1 
+
+.glue_7         0x000000000000005c        0x0
+ .glue_7        0x000000000000005c        0x0 linker stubs
+
+.glue_7t        0x000000000000005c        0x0
+ .glue_7t       0x000000000000005c        0x0 linker stubs
+
+.vfp11_veneer   0x000000000000005c        0x0
+ .vfp11_veneer  0x000000000000005c        0x0 linker stubs
+
+.v4_bx          0x000000000000005c        0x0
+ .v4_bx         0x000000000000005c        0x0 linker stubs
+
+.iplt           0x000000000000005c        0x0
+ .iplt          0x000000000000005c        0x0 /tmp/cc66mFBa.o
+
+.rel.dyn        0x000000000000005c        0x0
+ .rel.iplt      0x000000000000005c        0x0 /tmp/cc66mFBa.o
+
+.data           0x0000000020000000        0x0 load address 0x000000000000005c
+ *(.data*)
+ .data          0x0000000020000000        0x0 /tmp/cc66mFBa.o
+ .data          0x0000000020000000        0x0 /tmp/ccHBX4J1.o
+
+.igot.plt       0x0000000020000000        0x0 load address 0x000000000000005c
+ .igot.plt      0x0000000020000000        0x0 /tmp/cc66mFBa.o
+
+.bss            0x0000000020000000        0x0 load address 0x000000000000005c
+ *(.bss*)
+ .bss           0x0000000020000000        0x0 /tmp/cc66mFBa.o
+ .bss           0x0000000020000000        0x0 /tmp/ccHBX4J1.o
+ *(COMMON)
+OUTPUT(build/firmware.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0x1b0
+ .debug_info    0x0000000000000000       0xe2 /tmp/cc66mFBa.o
+ .debug_info    0x00000000000000e2       0xce /tmp/ccHBX4J1.o
+
+.debug_abbrev   0x0000000000000000      0x135
+ .debug_abbrev  0x0000000000000000       0xa3 /tmp/cc66mFBa.o
+ .debug_abbrev  0x00000000000000a3       0x92 /tmp/ccHBX4J1.o
+
+.debug_aranges  0x0000000000000000       0x40
+ .debug_aranges
+                0x0000000000000000       0x20 /tmp/cc66mFBa.o
+ .debug_aranges
+                0x0000000000000020       0x20 /tmp/ccHBX4J1.o
+
+.debug_line     0x0000000000000000      0x10a
+ .debug_line    0x0000000000000000       0x87 /tmp/cc66mFBa.o
+ .debug_line    0x0000000000000087       0x83 /tmp/ccHBX4J1.o
+
+.debug_str      0x0000000000000000      0x17d
+ .debug_str     0x0000000000000000      0x13e /tmp/cc66mFBa.o
+                                        0x177 (size before relaxing)
+ .debug_str     0x000000000000013e       0x3f /tmp/ccHBX4J1.o
+                                        0x174 (size before relaxing)
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 /tmp/cc66mFBa.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 /tmp/ccHBX4J1.o
+
+.ARM.attributes
+                0x0000000000000000       0x2d
+ .ARM.attributes
+                0x0000000000000000       0x2d /tmp/cc66mFBa.o
+ .ARM.attributes
+                0x000000000000002d       0x2d /tmp/ccHBX4J1.o
+
+.debug_frame    0x0000000000000000       0x80
+ .debug_frame   0x0000000000000000       0x54 /tmp/cc66mFBa.o
+ .debug_frame   0x0000000000000054       0x2c /tmp/ccHBX4J1.o
